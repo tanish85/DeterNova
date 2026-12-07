@@ -402,11 +402,24 @@ function Diag3DScene({ matrix, diagResult }) {
             {scene3D.gridLines.map((gl) => (
               <line
                 key={gl.id}
-                x1={gl.p1.sx}
-                y1={gl.p1.sy}
-                x2={gl.p2.sx}
-                y2={gl.p2.sy}
-                stroke={gl.isAxisLine ? 'rgba(255,255,255,0.14)' : 'rgba(255,255,255,0.05)'}
+                x1={gl.x1}
+                y1={gl.y1}
+                x2={gl.x2}
+                y2={gl.y2}
+                stroke={gl.isMajor ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.06)'}
+                strokeWidth={gl.isMajor ? 1.15 : 0.9}
+              />
+            ))}
+
+            {scene3D.unitEdges.map((edge) => (
+              <line
+                key={edge.id}
+                x1={edge.x1}
+                y1={edge.y1}
+                x2={edge.x2}
+                y2={edge.y2}
+                stroke="rgba(245, 245, 245, 0.16)"
+                strokeDasharray="3 3"
                 strokeWidth="1"
               />
             ))}

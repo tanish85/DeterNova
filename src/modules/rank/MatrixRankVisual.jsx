@@ -448,12 +448,12 @@ function Rank3DScene({ matrix, rankResult }) {
               ? scene3D.gridLines.map((gl) => (
                   <line
                     key={gl.id}
-                    x1={gl.p1.sx}
-                    y1={gl.p1.sy}
-                    x2={gl.p2.sx}
-                    y2={gl.p2.sy}
-                    stroke={gl.isAxisLine ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.05)'}
-                    strokeWidth="1"
+                    x1={gl.x1}
+                    y1={gl.y1}
+                    x2={gl.x2}
+                    y2={gl.y2}
+                    stroke={gl.isMajor ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.06)'}
+                    strokeWidth={gl.isMajor ? 1.15 : 0.9}
                   />
                 ))
               : null}
@@ -487,10 +487,10 @@ function Rank3DScene({ matrix, rankResult }) {
               ? scene3D.unitEdges.map((edge) => (
                   <line
                     key={edge.id}
-                    x1={edge.p1.sx}
-                    y1={edge.p1.sy}
-                    x2={edge.p2.sx}
-                    y2={edge.p2.sy}
+                    x1={edge.x1}
+                    y1={edge.y1}
+                    x2={edge.x2}
+                    y2={edge.y2}
                     stroke="rgba(245, 245, 245, 0.2)"
                     strokeDasharray="3 3"
                     strokeWidth="1"
@@ -499,18 +499,34 @@ function Rank3DScene({ matrix, rankResult }) {
               : null}
 
             {/* Rank 3: Full 3D Parallelepiped */}
-            {showSpanGeometry && geom.showVolume
-              ? scene3D.faces.map((face) => (
-                  <polygon
-                    key={face.id}
-                    points={face.pointsAttr}
-                    fill={face.fillColor}
-                    fillOpacity={face.fillOpacity}
-                    stroke={face.strokeColor}
-                    strokeWidth="1.1"
+            {showSpanGeometry && geom.showVolume ? (
+              <g>
+                {scene3D.faces.map((face) =>
+                  face.isDegenerate ? null : (
+                    <polygon
+                      key={face.id}
+                      points={face.pointsAttr}
+                      fill={`rgba(34, 211, 238, ${(0.08 + face.lightIntensity * 0.2).toFixed(3)})`}
+                      stroke="rgba(34, 211, 238, 0.45)"
+                      strokeWidth="1"
+                      strokeLinejoin="round"
+                    />
+                  )
+                )}
+                {scene3D.transformedEdges.map((edge) => (
+                  <line
+                    key={edge.id}
+                    x1={edge.x1}
+                    y1={edge.y1}
+                    x2={edge.x2}
+                    y2={edge.y2}
+                    stroke="#22d3ee"
+                    strokeOpacity="0.72"
+                    strokeWidth="1.35"
                   />
-                ))
-              : null}
+                ))}
+              </g>
+            ) : null}
 
             {/* Rank 2: True 2D Plane Subspace (no fake 3D volume fill) */}
             {showSpanGeometry && geom.showPlane && geom.planePatch ? (
