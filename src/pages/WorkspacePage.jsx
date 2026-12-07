@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { MatrixEditorPanel } from '../components/matrix/MatrixEditorPanel.jsx'
 import { MatrixOverviewPanel } from '../components/workspace/MatrixOverviewPanel.jsx'
 import { ModuleSidebar } from '../components/workspace/ModuleSidebar.jsx'
 import { ModuleWorkspaceStage } from '../components/workspace/ModuleWorkspaceStage.jsx'
@@ -11,7 +12,16 @@ export function WorkspacePage() {
   const {
     state,
     capabilities,
+    invalidCells,
+    hasValidationErrors,
+    isMatrixValid,
     navigateTo,
+    resizeMatrix,
+    updateMatrixCell,
+    commitMatrixCell,
+    revertMatrixCell,
+    applyMatrixPreset,
+    resetMatrix,
     setActiveModule,
     setMode,
   } = useStudio()
@@ -46,12 +56,30 @@ export function WorkspacePage() {
         />
 
         <main className="dn-workspace__main">
+          <MatrixEditorPanel
+            dimensions={state.dimensions}
+            sizePreset={state.sizePreset}
+            capabilities={capabilities}
+            draftMatrix={state.draftMatrix}
+            cellErrors={state.cellErrors}
+            invalidCells={invalidCells}
+            hasValidationErrors={hasValidationErrors}
+            onResize={resizeMatrix}
+            onChangeCell={updateMatrixCell}
+            onCommitCell={commitMatrixCell}
+            onRevertCell={revertMatrixCell}
+            onApplyPreset={applyMatrixPreset}
+            onReset={resetMatrix}
+          />
+
           <MatrixOverviewPanel
             matrix={state.matrix}
             dimensions={state.dimensions}
             capabilities={capabilities}
             activeModuleDef={activeModuleDef}
             mode={state.mode}
+            isMatrixValid={isMatrixValid}
+            invalidCount={invalidCells.length}
           />
 
           <ModuleWorkspaceStage
@@ -59,6 +87,7 @@ export function WorkspacePage() {
             dimensions={state.dimensions}
             capabilities={capabilities}
             mode={state.mode}
+            isMatrixValid={isMatrixValid}
             onSwitchToMath={() => setMode('math')}
             onOpenSizeSelect={() => navigateTo('size-select')}
           />

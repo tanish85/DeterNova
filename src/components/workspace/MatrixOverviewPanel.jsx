@@ -7,6 +7,8 @@ export function MatrixOverviewPanel({
   capabilities,
   activeModuleDef,
   mode,
+  isMatrixValid,
+  invalidCount,
 }) {
   const shapeLabel = capabilities.isSquare
     ? `Square ${dimensions.rows}×${dimensions.cols}`
@@ -25,7 +27,9 @@ export function MatrixOverviewPanel({
     >
       <div className="dn-overview__matrix-slot">
         <span className="dn-overview__slot-label">
-          Active Placeholder Matrix ({dimensions.rows}×{dimensions.cols})
+          {isMatrixValid
+            ? `Canonical Matrix A (${dimensions.rows}×${dimensions.cols})`
+            : `Last Valid Matrix A (Draft Pending · ${dimensions.rows}×${dimensions.cols})`}
         </span>
         <MatrixBracketView
           matrix={matrix}
@@ -38,6 +42,22 @@ export function MatrixOverviewPanel({
         <div className="dn-overview__stat">
           <span className="dn-overview__stat-label">Dimensions &amp; Shape</span>
           <span className="dn-overview__stat-value">{shapeLabel}</span>
+        </div>
+
+        <div className="dn-overview__stat">
+          <span className="dn-overview__stat-label">Input State</span>
+          <span
+            className={[
+              'dn-overview__stat-value',
+              isMatrixValid
+                ? 'dn-overview__stat-value--positive'
+                : 'dn-overview__stat-value--negative',
+            ].join(' ')}
+          >
+            {isMatrixValid
+              ? 'Valid & Ready'
+              : `Blocked (${invalidCount} invalid)`}
+          </span>
         </div>
 
         <div className="dn-overview__stat">
@@ -55,14 +75,7 @@ export function MatrixOverviewPanel({
         </div>
 
         <div className="dn-overview__stat">
-          <span className="dn-overview__stat-label">Active Module</span>
-          <span className="dn-overview__stat-value">
-            {activeModuleDef.title}
-          </span>
-        </div>
-
-        <div className="dn-overview__stat">
-          <span className="dn-overview__stat-label">Current Lens</span>
+          <span className="dn-overview__stat-label">Active Module · Lens</span>
           <span
             className={[
               'dn-overview__stat-value',
@@ -71,7 +84,8 @@ export function MatrixOverviewPanel({
                 : 'dn-overview__stat-value--violet',
             ].join(' ')}
           >
-            {mode === 'visualize' ? 'Visualize Mode' : 'Mathematical Mode'}
+            {activeModuleDef.shortTitle} ·{' '}
+            {mode === 'visualize' ? 'Visual' : 'Math'}
           </span>
         </div>
       </div>

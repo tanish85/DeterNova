@@ -63,6 +63,14 @@
   color: var(--text-secondary);
 }
 
+.dn-overview__stat-value--positive {
+  color: var(--status-positive);
+}
+
+.dn-overview__stat-value--negative {
+  color: var(--status-negative);
+}
+
 @media (max-width: 1180px) {
   .dn-overview {
     grid-template-columns: 1fr;

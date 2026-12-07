@@ -7,6 +7,7 @@ export function ModuleWorkspaceStage({
   dimensions,
   capabilities,
   mode,
+  isMatrixValid,
   onSwitchToMath,
   onOpenSizeSelect,
 }) {
@@ -49,6 +50,16 @@ export function ModuleWorkspaceStage({
       </div>
 
       {/* Case 1: Visualize mode selected on unsupported dimensions (non-2x2/3x3) */}
+      {!isMatrixValid && (
+        <div className="dn-validation-banner" role="status">
+          <span>
+            <strong>Computation Paused:</strong> Resolve highlighted invalid or
+            empty matrix cell(s) above so {activeModuleDef.title} never runs on
+            stale values.
+          </span>
+        </div>
+      )}
+
       {isBlockedVisual && (
         <div className="dn-stage__canvas-shell dn-stage__canvas-shell--violet">
           <div className="dn-stage__grid-overlay" aria-hidden="true" />
