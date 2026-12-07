@@ -1,5 +1,7 @@
 import { DeterminantsModule } from '../../modules/determinants/DeterminantsModule.jsx'
+import { DiagonalizationModule } from '../../modules/diagonalization/DiagonalizationModule.jsx'
 import { EigenModule } from '../../modules/eigen/EigenModule.jsx'
+import { QuadraticFormsModule } from '../../modules/quadraticForms/QuadraticFormsModule.jsx'
 import { MatrixRankModule } from '../../modules/rank/MatrixRankModule.jsx'
 import { ModuleIcon } from '../../visualization/VectorGlyphs.jsx'
 import { GlowingButton } from '../common/GlowingButton.jsx'
@@ -58,6 +60,10 @@ export function ModuleWorkspaceStage({
         <MatrixRankModule />
       ) : activeModuleDef.id === 'eigen' ? (
         <EigenModule />
+      ) : activeModuleDef.id === 'diagonalization' ? (
+        <DiagonalizationModule />
+      ) : activeModuleDef.id === 'quadraticForms' ? (
+        <QuadraticFormsModule />
       ) : (
         <>
           {/* Case 1: Invalid draft cells block computation */}
