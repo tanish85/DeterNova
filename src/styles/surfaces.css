@@ -1,0 +1,133 @@
+/* ==========================================================================
+   DeterNova Surface & Material Primitives
+   Frosted glass panels, luminous hairline borders, scientific badges & brackets
+   ========================================================================== */
+
+.dn-glass {
+  background: var(--bg-panel);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+}
+
+.dn-glass-elevated {
+  background: linear-gradient(
+    145deg,
+    rgba(19, 31, 66, 0.86) 0%,
+    rgba(9, 15, 36, 0.88) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-panel);
+  position: relative;
+}
+
+/* Thin luminous top highlight edge on scientific instrument panels */
+.dn-luminous-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform var(--duration-base) var(--ease-out-expo),
+    border-color var(--duration-base) var(--ease-out-expo),
+    box-shadow var(--duration-base) var(--ease-out-expo);
+}
+
+.dn-luminous-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.34),
+    rgba(148, 163, 184, 0.08) 45%,
+    rgba(168, 85, 247, 0.32)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.65;
+  transition: opacity var(--duration-base) var(--ease-out-expo);
+}
+
+.dn-luminous-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    var(--shadow-panel),
+    0 14px 36px -14px rgba(34, 211, 238, 0.18);
+}
+
+.dn-luminous-card:hover::before {
+  opacity: 1;
+}
+
+/* Scientific Pill & Telemetry Badges */
+.dn-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.78rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--accent-cyan-bright);
+  background: var(--accent-cyan-soft);
+  border: 1px solid var(--accent-cyan-border);
+}
+
+.dn-badge--violet {
+  color: var(--accent-violet-bright);
+  background: var(--accent-violet-soft);
+  border-color: var(--accent-violet-border);
+}
+
+.dn-badge--neutral {
+  color: var(--text-secondary);
+  background: rgba(148, 163, 184, 0.09);
+  border-color: var(--border-subtle);
+}
+
+.dn-dot-live {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 10px var(--accent-cyan);
+  animation: dn-pulse-glow 2.4s ease-in-out infinite;
+}
+
+/* Text Accents */
+.dn-gradient-text {
+  background: linear-gradient(
+    110deg,
+    #f8fbff 0%,
+    var(--accent-cyan-bright) 48%,
+    var(--accent-violet-bright) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dn-divider-glow {
+  height: 1px;
+  width: 100%;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(34, 211, 238, 0.35) 30%,
+    rgba(168, 85, 247, 0.35) 70%,
+    transparent 100%
+  );
+}
