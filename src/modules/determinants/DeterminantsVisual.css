@@ -1,0 +1,173 @@
+.dn-det-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.dn-det-visual__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.9fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.dn-det-visual__stage {
+  border-radius: var(--radius-lg);
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(13, 25, 58, 0.9) 0%,
+    rgba(4, 8, 22, 0.96) 100%
+  );
+  border: 1px solid var(--border-medium);
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.dn-det-visual__stage-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.dn-det-visual__stage-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.dn-det-visual__orbit-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.dn-det-visual__orbit-control input[type='range'] {
+  width: 112px;
+  accent-color: var(--accent-cyan);
+  cursor: pointer;
+}
+
+.dn-det-visual__svg-wrap {
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.dn-det-visual__svg {
+  width: 100%;
+  max-height: 380px;
+  height: auto;
+  display: block;
+}
+
+.dn-det-visual__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.dn-det-visual__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dn-det-visual__swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+
+/* Telemetry Sidebar */
+.dn-det-visual__metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.dn-det-visual__card {
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: rgba(6, 11, 27, 0.78);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.dn-det-visual__card-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.dn-det-visual__card-value {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-cyan-bright);
+}
+
+.dn-det-visual__card-value--violet {
+  color: var(--accent-violet-bright);
+}
+
+.dn-det-visual__card-value--warning {
+  color: var(--status-warning);
+}
+
+.dn-det-visual__card-value--negative {
+  color: var(--status-negative);
+}
+
+.dn-det-visual__card-sub {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.dn-det-visual__vectors {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.2rem;
+}
+
+.dn-det-visual__vector-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 7px;
+  background: rgba(12, 20, 44, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-primary);
+}
+
+@media (max-width: 960px) {
+  .dn-det-visual__layout {
+    grid-template-columns: 1fr;
+  }
+}

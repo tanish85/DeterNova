@@ -1,3 +1,4 @@
+import { DeterminantsModule } from '../../modules/determinants/DeterminantsModule.jsx'
 import { ModuleIcon } from '../../visualization/VectorGlyphs.jsx'
 import { GlowingButton } from '../common/GlowingButton.jsx'
 import './ModuleWorkspaceStage.css'
@@ -49,112 +50,118 @@ export function ModuleWorkspaceStage({
         </span>
       </div>
 
-      {/* Case 1: Visualize mode selected on unsupported dimensions (non-2x2/3x3) */}
-      {!isMatrixValid && (
-        <div className="dn-validation-banner" role="status">
-          <span>
-            <strong>Computation Paused:</strong> Resolve highlighted invalid or
-            empty matrix cell(s) above so {activeModuleDef.title} never runs on
-            stale values.
-          </span>
-        </div>
-      )}
-
-      {isBlockedVisual && (
-        <div className="dn-stage__canvas-shell dn-stage__canvas-shell--violet">
-          <div className="dn-stage__grid-overlay" aria-hidden="true" />
-          <div className="dn-stage__placeholder-content">
-            <span className="dn-badge dn-badge--violet">
-              VISUALIZATION SCOPE NOTICE
-            </span>
-            <h2>
-              Geometric Visualization Unavailable for {dimensions.rows}×
-              {dimensions.cols}
-            </h2>
-            <p>
-              Interactive vector-space visualization initially supports square{' '}
-              <code className="dn-mono">2×2</code> (2D) and{' '}
-              <code className="dn-mono">3×3</code> (3D) matrices only. Your
-              current {dimensions.rows}×{dimensions.cols} matrix remains preserved
-              for Mathematical Mode.
-            </p>
-            <div className="dn-stage__placeholder-actions">
-              <GlowingButton variant="primary" onClick={onSwitchToMath}>
-                Switch to Mathematical Mode
-              </GlowingButton>
-              <GlowingButton variant="secondary" onClick={onOpenSizeSelect}>
-                Select 2×2 or 3×3
-              </GlowingButton>
+      {activeModuleDef.id === 'determinants' ? (
+        <DeterminantsModule />
+      ) : (
+        <>
+          {/* Case 1: Invalid draft cells block computation */}
+          {!isMatrixValid && (
+            <div className="dn-validation-banner" role="status">
+              <span>
+                <strong>Computation Paused:</strong> Resolve highlighted invalid or
+                empty matrix cell(s) above so {activeModuleDef.title} never runs on
+                stale values.
+              </span>
             </div>
-          </div>
-        </div>
-      )}
+          )}
 
-      {/* Case 2: Visualize mode with valid 2x2 or 3x3 dimensions */}
-      {mode === 'visualize' && capabilities.canVisualize && (
-        <div className="dn-stage__canvas-shell">
-          <div className="dn-stage__grid-overlay" aria-hidden="true" />
-          <div className="dn-stage__placeholder-content">
-            <span className="dn-badge">
-              {capabilities.is2DVisual ? '2D PLANAR STAGE · ℝ²' : '3D SPATIAL STAGE · ℝ³'}
-            </span>
-            <h2>
-              {activeModuleDef.title} —{' '}
-              {capabilities.is2DVisual ? '2D' : '3D'} Visualization Placeholder
-            </h2>
-            <p>
-              This viewport is reserved for the interactive{' '}
-              {capabilities.is2DVisual ? '2×2 planar canvas' : '3×3 orbit stage'}{' '}
-              for <strong>{activeModuleDef.title}</strong>. Matrix state (
-              <code className="dn-mono">
-                {dimensions.rows}×{dimensions.cols}
-              </code>
-              ) stays synchronized when toggling to Mathematical Mode or switching
-              modules.
-            </p>
-            <div className="dn-stage__placeholder-actions">
-              <GlowingButton variant="secondary" onClick={onSwitchToMath}>
-                Inspect Mathematical Mode
-              </GlowingButton>
+          {isBlockedVisual && (
+            <div className="dn-stage__canvas-shell dn-stage__canvas-shell--violet">
+              <div className="dn-stage__grid-overlay" aria-hidden="true" />
+              <div className="dn-stage__placeholder-content">
+                <span className="dn-badge dn-badge--violet">
+                  VISUALIZATION SCOPE NOTICE
+                </span>
+                <h2>
+                  Geometric Visualization Unavailable for {dimensions.rows}×
+                  {dimensions.cols}
+                </h2>
+                <p>
+                  Interactive vector-space visualization initially supports square{' '}
+                  <code className="dn-mono">2×2</code> (2D) and{' '}
+                  <code className="dn-mono">3×3</code> (3D) matrices only. Your
+                  current {dimensions.rows}×{dimensions.cols} matrix remains preserved
+                  for Mathematical Mode.
+                </p>
+                <div className="dn-stage__placeholder-actions">
+                  <GlowingButton variant="primary" onClick={onSwitchToMath}>
+                    Switch to Mathematical Mode
+                  </GlowingButton>
+                  <GlowingButton variant="secondary" onClick={onOpenSizeSelect}>
+                    Select 2×2 or 3×3
+                  </GlowingButton>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          )}
 
-      {/* Case 3: Mathematical mode (supports arbitrary m x n with square-module check) */}
-      {mode === 'math' && (
-        <div className="dn-math-placeholder-grid">
-          <article className="dn-math-standby-card">
-            <span className="dn-math-standby-card__label">
-              {isSquareWarning ? 'Dimension Applicability' : 'Derivation Pipeline'}
-            </span>
-            <h3>
-              {isSquareWarning
-                ? `${activeModuleDef.title} Requires a Square Matrix`
-                : `${activeModuleDef.title} — Mathematical Mode Ready`}
-            </h3>
-            <p>
-              {isSquareWarning
-                ? `The current matrix is ${dimensions.rows}×${dimensions.cols} (rectangular). ${activeModuleDef.title} is defined only for square n×n matrices. Switch to Matrix Rank or Matrix Toolkit, or choose a square dimension.`
-                : `Configured for ${dimensions.rows}×${dimensions.cols} input. Step-by-step symbolic and numeric calculations from the pure math engine will render in this panel once implemented.`}
-            </p>
-          </article>
+          {/* Case 2: Visualize mode with valid 2x2 or 3x3 dimensions */}
+          {mode === 'visualize' && capabilities.canVisualize && (
+            <div className="dn-stage__canvas-shell">
+              <div className="dn-stage__grid-overlay" aria-hidden="true" />
+              <div className="dn-stage__placeholder-content">
+                <span className="dn-badge">
+                  {capabilities.is2DVisual ? '2D PLANAR STAGE · ℝ²' : '3D SPATIAL STAGE · ℝ³'}
+                </span>
+                <h2>
+                  {activeModuleDef.title} —{' '}
+                  {capabilities.is2DVisual ? '2D' : '3D'} Visualization Placeholder
+                </h2>
+                <p>
+                  This viewport is reserved for the interactive{' '}
+                  {capabilities.is2DVisual ? '2×2 planar canvas' : '3×3 orbit stage'}{' '}
+                  for <strong>{activeModuleDef.title}</strong>. Matrix state (
+                  <code className="dn-mono">
+                    {dimensions.rows}×{dimensions.cols}
+                  </code>
+                  ) stays synchronized when toggling to Mathematical Mode or switching
+                  modules.
+                </p>
+                <div className="dn-stage__placeholder-actions">
+                  <GlowingButton variant="secondary" onClick={onSwitchToMath}>
+                    Inspect Mathematical Mode
+                  </GlowingButton>
+                </div>
+              </div>
+            </div>
+          )}
 
-          <article className="dn-math-standby-card">
-            <span className="dn-math-standby-card__label">
-              Matrix &amp; State Sync
-            </span>
-            <h3>Preserved Across Modes &amp; Modules</h3>
-            <p>
-              Your active {dimensions.rows}×{dimensions.cols} matrix is stored
-              centrally and preserved across all six sidebar modules and mode
-              toggles.{' '}
-              {capabilities.canVisualize
-                ? `You can switch back to ${capabilities.is2DVisual ? '2D' : '3D'} Visualize Mode at any time.`
-                : 'Visualization remains disabled outside 2×2 and 3×3.'}
-            </p>
-          </article>
-        </div>
+          {/* Case 3: Mathematical mode (supports arbitrary m x n with square-module check) */}
+          {mode === 'math' && (
+            <div className="dn-math-placeholder-grid">
+              <article className="dn-math-standby-card">
+                <span className="dn-math-standby-card__label">
+                  {isSquareWarning ? 'Dimension Applicability' : 'Derivation Pipeline'}
+                </span>
+                <h3>
+                  {isSquareWarning
+                    ? `${activeModuleDef.title} Requires a Square Matrix`
+                    : `${activeModuleDef.title} — Mathematical Mode Ready`}
+                </h3>
+                <p>
+                  {isSquareWarning
+                    ? `The current matrix is ${dimensions.rows}×${dimensions.cols} (rectangular). ${activeModuleDef.title} is defined only for square n×n matrices. Switch to Matrix Rank or Matrix Toolkit, or choose a square dimension.`
+                    : `Configured for ${dimensions.rows}×${dimensions.cols} input. Step-by-step symbolic and numeric calculations from the pure math engine will render in this panel once implemented.`}
+                </p>
+              </article>
+
+              <article className="dn-math-standby-card">
+                <span className="dn-math-standby-card__label">
+                  Matrix &amp; State Sync
+                </span>
+                <h3>Preserved Across Modes &amp; Modules</h3>
+                <p>
+                  Your active {dimensions.rows}×{dimensions.cols} matrix is stored
+                  centrally and preserved across all six sidebar modules and mode
+                  toggles.{' '}
+                  {capabilities.canVisualize
+                    ? `You can switch back to ${capabilities.is2DVisual ? '2D' : '3D'} Visualize Mode at any time.`
+                    : 'Visualization remains disabled outside 2×2 and 3×3.'}
+                </p>
+              </article>
+            </div>
+          )}
+        </>
       )}
     </section>
   )

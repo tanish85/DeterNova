@@ -65,10 +65,48 @@
   color: var(--text-primary);
   background: rgba(148, 163, 184, 0.06);
   border: 1px solid rgba(148, 163, 184, 0.1);
+  transition:
+    border-color var(--duration-fast) ease,
+    background var(--duration-fast) ease,
+    color var(--duration-fast) ease;
 }
 
 .dn-matrix-cell--compact {
   min-width: 1.65rem;
   height: 1.55rem;
   font-size: var(--text-xs);
+}
+
+.dn-matrix-cell--highlight-cyan {
+  color: var(--accent-cyan-bright);
+  background: rgba(34, 211, 238, 0.16);
+  border-color: rgba(103, 232, 249, 0.58);
+  box-shadow: 0 0 12px -4px rgba(34, 211, 238, 0.55);
+  font-weight: 600;
+}
+
+.dn-matrix-cell--highlight-violet {
+  color: var(--accent-violet-bright);
+  background: rgba(168, 85, 247, 0.18);
+  border-color: rgba(192, 132, 252, 0.58);
+  box-shadow: 0 0 12px -4px rgba(168, 85, 247, 0.55);
+  font-weight: 600;
+}
+
+.dn-matrix-cell--highlight-positive {
+  color: var(--status-positive);
+  background: rgba(52, 211, 153, 0.16);
+  border-color: rgba(52, 211, 153, 0.55);
+  font-weight: 600;
+}
+
+.dn-matrix-cell--highlight-warning {
+  color: var(--status-warning);
+  background: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.52);
+  font-weight: 600;
+}
+
+.dn-matrix-cell--muted {
+  opacity: 0.42;
 }
