@@ -45,3 +45,36 @@ export function formatSignedTerm(value) {
 export function formatMatrixForDisplay(matrix) {
   return matrix.map((row) => row.map((val) => formatMathNumber(val)))
 }
+
+/**
+ * Formats a complex number `{ re, im }` for presentation without mutating
+ * internal floating-point calculation values.
+ */
+export function formatComplexNumber(z, maxSignificantDigits = 6) {
+  if (
+    !z ||
+    typeof z.re !== 'number' ||
+    typeof z.im !== 'number' ||
+    !Number.isFinite(z.re) ||
+    !Number.isFinite(z.im)
+  ) {
+    return '—'
+  }
+
+  const re = normalizeSignedZero(z.re)
+  const im = normalizeSignedZero(z.im)
+
+  if (im === 0) {
+    return formatMathNumber(re, maxSignificantDigits)
+  }
+
+  const absIm = Math.abs(im)
+  const imMagStr = absIm === 1 ? '' : formatMathNumber(absIm, maxSignificantDigits)
+
+  if (re === 0) {
+    return im < 0 ? `−${imMagStr}i` : `${imMagStr}i`
+  }
+
+  const sign = im < 0 ? '−' : '+'
+  return `${formatMathNumber(re, maxSignificantDigits)} ${sign} ${imMagStr}i`
+}
