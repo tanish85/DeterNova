@@ -1,43 +1,41 @@
-import { useState } from 'react'
 import { LandingPage } from './pages/LandingPage.jsx'
+import { SizeSelectionPage } from './pages/SizeSelectionPage.jsx'
+import { WorkspacePage } from './pages/WorkspacePage.jsx'
+import { StudioProvider } from './state/StudioContext.jsx'
+import { useStudio } from './state/useStudio.js'
 
-function App() {
-  const [studioQueued, setStudioQueued] = useState(false)
+function AppRouter() {
+  const {
+    state,
+    navigateTo,
+    enterWorkspaceWithSize,
+  } = useStudio()
 
-  const handleLaunchStudio = () => {
-    setStudioQueued(true)
+  if (state.view === 'size-select') {
+    return (
+      <SizeSelectionPage
+        initialPreset={state.sizePreset}
+        initialDimensions={state.dimensions}
+        onBack={() => navigateTo('landing')}
+        onContinue={({ rows, cols, preset }) =>
+          enterWorkspaceWithSize({ rows, cols, preset })
+        }
+      />
+    )
   }
 
-  return (
-    <>
-      <LandingPage onLaunchStudio={handleLaunchStudio} />
+  if (state.view === 'workspace') {
+    return <WorkspacePage />
+  }
 
-      {studioQueued && (
-        <aside
-          className="dn-glass-elevated dn-studio-notice"
-          role="status"
-          aria-live="polite"
-        >
-          <div className="dn-studio-notice__body">
-            <span className="dn-studio-notice__title">
-              Studio Entry Armed — Phase 1A
-            </span>
-            <span className="dn-studio-notice__text">
-              Dimension Selection (2×2, 3×3 &amp; custom m×n) and the Workspace
-              shell will connect here in the next implementation phase.
-            </span>
-          </div>
-          <button
-            type="button"
-            className="dn-studio-notice__close"
-            onClick={() => setStudioQueued(false)}
-            aria-label="Dismiss notice"
-          >
-            ×
-          </button>
-        </aside>
-      )}
-    </>
+  return <LandingPage onLaunchStudio={() => navigateTo('size-select')} />
+}
+
+function App() {
+  return (
+    <StudioProvider>
+      <AppRouter />
+    </StudioProvider>
   )
 }
 

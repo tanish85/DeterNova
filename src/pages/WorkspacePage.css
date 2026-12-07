@@ -1,0 +1,27 @@
+.dn-workspace {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.dn-workspace__body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.dn-workspace__main {
+  flex: 1;
+  min-width: 0;
+  padding: clamp(1rem, 2.5vw, 1.85rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 1220px;
+}
+
+@media (max-width: 1024px) {
+  .dn-workspace__main {
+    width: 100%;
+  }
+}

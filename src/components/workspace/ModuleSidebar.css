@@ -1,0 +1,195 @@
+.dn-sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem 1rem;
+  background: rgba(7, 12, 29, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-right: 1px solid var(--border-subtle);
+}
+
+.dn-sidebar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 0.4rem;
+}
+
+.dn-sidebar__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.dn-sidebar__close {
+  display: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(15, 24, 54, 0.7);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.dn-sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.dn-sidebar__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.72rem 0.8rem;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    transform var(--duration-fast) var(--ease-out-expo);
+}
+
+.dn-sidebar__item:hover:not(.is-active) {
+  background: rgba(148, 163, 184, 0.07);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.dn-sidebar__item.is-active {
+  color: var(--text-primary);
+  background: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.14) 0%,
+    rgba(168, 85, 247, 0.11) 100%
+  );
+  border-color: var(--accent-cyan-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 8px 24px -14px rgba(34, 211, 238, 0.45);
+}
+
+.dn-sidebar__item.is-active::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 20%;
+  bottom: 20%;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, var(--accent-cyan-bright), var(--accent-violet-bright));
+  box-shadow: 0 0 10px var(--accent-cyan);
+}
+
+.dn-sidebar__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: rgba(12, 20, 44, 0.85);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.dn-sidebar__item.is-active .dn-sidebar__icon {
+  color: var(--accent-cyan-bright);
+  border-color: rgba(103, 232, 249, 0.35);
+}
+
+.dn-sidebar__meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.12rem;
+}
+
+.dn-sidebar__title {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.dn-sidebar__sub {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.dn-sidebar__item.is-active .dn-sidebar__sub {
+  color: var(--accent-cyan-bright);
+}
+
+.dn-sidebar__footer {
+  margin-top: auto;
+  padding: 0.9rem;
+  border-radius: var(--radius-md);
+  background: rgba(12, 20, 44, 0.65);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.dn-sidebar__footer-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.dn-sidebar__footer-value {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.dn-sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .dn-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: var(--z-overlay);
+    transform: translateX(-100%);
+    transition: transform var(--duration-base) var(--ease-out-expo);
+  }
+
+  .dn-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .dn-sidebar__close {
+    display: grid;
+    place-items: center;
+  }
+
+  .dn-sidebar-backdrop.is-open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-overlay) - 1);
+    background: rgba(2, 5, 16, 0.72);
+    backdrop-filter: blur(4px);
+  }
+}

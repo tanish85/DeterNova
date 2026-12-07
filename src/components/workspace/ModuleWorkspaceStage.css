@@ -1,0 +1,154 @@
+.dn-stage {
+  padding: clamp(1.35rem, 2.5vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-height: 440px;
+}
+
+.dn-stage__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.dn-stage__title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.dn-stage__title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.dn-stage__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: var(--accent-cyan-bright);
+  background: rgba(34, 211, 238, 0.12);
+  border: 1px solid var(--accent-cyan-border);
+}
+
+.dn-stage__title-group h1 {
+  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+}
+
+.dn-stage__subtitle {
+  font-size: 0.94rem;
+  max-width: 62ch;
+}
+
+/* Placeholder Viewport / Derivation Cards */
+.dn-stage__canvas-shell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(34, 211, 238, 0.09),
+      rgba(5, 9, 24, 0.92) 70%
+    );
+  border: 1px dashed rgba(103, 232, 249, 0.28);
+  position: relative;
+  overflow: hidden;
+}
+
+.dn-stage__canvas-shell--violet {
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(168, 85, 247, 0.11),
+      rgba(5, 9, 24, 0.92) 70%
+    );
+  border-color: rgba(192, 132, 252, 0.3);
+}
+
+.dn-stage__grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+.dn-stage__placeholder-content {
+  position: relative;
+  z-index: 1;
+  max-width: 52ch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.dn-stage__placeholder-content h2 {
+  font-size: 1.25rem;
+}
+
+.dn-stage__placeholder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+}
+
+/* Mathematical Mode Standby Layout */
+.dn-math-placeholder-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  flex: 1;
+}
+
+.dn-math-standby-card {
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  background: rgba(6, 11, 27, 0.76);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.dn-math-standby-card__label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-violet-bright);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dn-math-standby-card h3 {
+  font-size: 1.05rem;
+}
+
+.dn-math-standby-card p {
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 780px) {
+  .dn-math-placeholder-grid {
+    grid-template-columns: 1fr;
+  }
+}
