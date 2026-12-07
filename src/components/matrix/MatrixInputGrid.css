@@ -22,7 +22,7 @@
   position: relative;
   padding: 0.75rem 1rem;
   border-radius: 10px;
-  background: rgba(5, 9, 24, 0.76);
+  background: #101010;
 }
 
 .dn-input-matrix-bracket::before,
@@ -81,8 +81,8 @@
   height: 40px;
   padding: 0 0.45rem;
   border-radius: 8px;
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  background: rgba(12, 21, 48, 0.9);
+  border: 1px solid var(--border-subtle);
+  background: #171717;
   color: var(--text-primary);
   font-family: var(--font-mono);
   font-size: var(--text-sm);
@@ -107,8 +107,8 @@
 .dn-matrix-input-cell:focus {
   outline: none;
   border-color: var(--accent-cyan-bright);
-  background: rgba(17, 30, 66, 0.96);
-  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18);
+  background: #202020;
+  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.16);
 }
 
 .dn-matrix-input-cell.is-invalid {

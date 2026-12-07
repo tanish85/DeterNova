@@ -1,12 +1,12 @@
 /* ==========================================================================
    DeterNova Surface & Material Primitives
-   Frosted glass panels, luminous hairline borders, scientific badges & brackets
+   Graphite cards, restrained hairline borders, scientific badges & dividers
    ========================================================================== */
 
 .dn-glass {
   background: var(--bg-panel);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-panel);
@@ -14,19 +14,18 @@
 
 .dn-glass-elevated {
   background: linear-gradient(
-    145deg,
-    rgba(19, 31, 66, 0.86) 0%,
-    rgba(9, 15, 36, 0.88) 100%
+    160deg,
+    rgba(32, 32, 32, 0.94) 0%,
+    rgba(16, 16, 16, 0.96) 100%
   );
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-panel);
   position: relative;
 }
 
-/* Thin luminous top highlight edge on scientific instrument panels */
 .dn-luminous-card {
   position: relative;
   overflow: hidden;
@@ -44,9 +43,9 @@
   padding: 1px;
   background: linear-gradient(
     135deg,
-    rgba(34, 211, 238, 0.34),
-    rgba(148, 163, 184, 0.08) 45%,
-    rgba(168, 85, 247, 0.32)
+    rgba(34, 211, 238, 0.28),
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(245, 158, 11, 0.24)
   );
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
@@ -54,19 +53,17 @@
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
-  opacity: 0.65;
+  opacity: 0.45;
   transition: opacity var(--duration-base) var(--ease-out-expo);
 }
 
 .dn-luminous-card:hover {
-  transform: translateY(-3px);
-  box-shadow:
-    var(--shadow-panel),
-    0 14px 36px -14px rgba(34, 211, 238, 0.18);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-panel);
 }
 
 .dn-luminous-card:hover::before {
-  opacity: 1;
+  opacity: 0.9;
 }
 
 /* Scientific Pill & Telemetry Badges */
@@ -85,15 +82,16 @@
   border: 1px solid var(--accent-cyan-border);
 }
 
+.dn-badge--amber,
 .dn-badge--violet {
-  color: var(--accent-violet-bright);
-  background: var(--accent-violet-soft);
-  border-color: var(--accent-violet-border);
+  color: var(--accent-amber-bright);
+  background: var(--accent-amber-soft);
+  border-color: var(--accent-amber-border);
 }
 
 .dn-badge--neutral {
   color: var(--text-secondary);
-  background: rgba(148, 163, 184, 0.09);
+  background: rgba(161, 161, 170, 0.1);
   border-color: var(--border-subtle);
 }
 
@@ -102,7 +100,7 @@
   height: 7px;
   border-radius: 50%;
   background: var(--accent-cyan);
-  box-shadow: 0 0 10px var(--accent-cyan);
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.65);
   animation: dn-pulse-glow 2.4s ease-in-out infinite;
 }
 
@@ -110,9 +108,9 @@
 .dn-gradient-text {
   background: linear-gradient(
     110deg,
-    #f8fbff 0%,
-    var(--accent-cyan-bright) 48%,
-    var(--accent-violet-bright) 100%
+    #f5f5f5 0%,
+    var(--accent-cyan-bright) 55%,
+    var(--accent-amber-bright) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -126,8 +124,8 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(34, 211, 238, 0.35) 30%,
-    rgba(168, 85, 247, 0.35) 70%,
+    rgba(34, 211, 238, 0.3) 30%,
+    rgba(245, 158, 11, 0.28) 70%,
     transparent 100%
   );
 }

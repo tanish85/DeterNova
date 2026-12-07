@@ -8,8 +8,8 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.75rem clamp(1rem, 2.5vw, 1.75rem);
-  background: rgba(4, 7, 18, 0.82);
-  backdrop-filter: blur(18px);
+  background: rgba(8, 8, 8, 0.88);
+  backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -27,7 +27,7 @@
   height: 38px;
   border-radius: 10px;
   border: 1px solid var(--border-subtle);
-  background: rgba(15, 24, 54, 0.75);
+  background: #171717;
   color: var(--text-primary);
   place-items: center;
   cursor: pointer;
@@ -63,7 +63,7 @@
   padding: 0 0.85rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--accent-cyan-border);
-  background: rgba(12, 20, 44, 0.85);
+  background: #171717;
   color: var(--text-primary);
   font-family: var(--font-mono);
   font-size: var(--text-xs);

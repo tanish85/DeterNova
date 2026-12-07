@@ -41,29 +41,24 @@ body::after {
 body::before {
   background:
     radial-gradient(
-      900px 540px at 14% -4%,
-      rgba(34, 211, 238, 0.12),
+      900px 520px at 14% -4%,
+      rgba(34, 211, 238, 0.07),
       transparent 65%
     ),
     radial-gradient(
-      820px 560px at 88% 12%,
-      rgba(168, 85, 247, 0.13),
+      760px 500px at 88% 12%,
+      rgba(245, 158, 11, 0.055),
       transparent 66%
-    ),
-    radial-gradient(
-      760px 460px at 52% 96%,
-      rgba(34, 211, 238, 0.06),
-      transparent 70%
     ),
     linear-gradient(180deg, var(--bg-void) 0%, var(--bg-abyss) 52%, var(--bg-void) 100%);
 }
 
 body::after {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
-    linear-gradient(to right, rgba(34, 211, 238, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to right, rgba(34, 211, 238, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.03) 1px, transparent 1px);
   background-size:
     40px 40px,
     40px 40px,

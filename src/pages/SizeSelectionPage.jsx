@@ -54,7 +54,7 @@ function Preview2DGlyph() {
         strokeWidth="1.5"
       />
       <path d="M42 84L102 72" stroke="#67e8f9" strokeWidth="2.2" strokeLinecap="round" />
-      <path d="M42 84L58 36" stroke="#c084fc" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M42 84L58 36" stroke="#fbbf24" strokeWidth="2.2" strokeLinecap="round" />
       <circle cx="42" cy="84" r="3.2" fill="#eef4ff" />
     </svg>
   )
@@ -65,7 +65,7 @@ function Preview3DGlyph() {
     <svg width="150" height="106" viewBox="0 0 150 106" fill="none" aria-hidden="true">
       <polygon
         points="75,16 116,35 116,74 75,92 34,74 34,35"
-        fill="rgba(168, 85, 247, 0.12)"
+        fill="rgba(34, 211, 238, 0.1)"
         stroke="#67e8f9"
         strokeOpacity="0.7"
         strokeWidth="1.4"
@@ -77,7 +77,7 @@ function Preview3DGlyph() {
         strokeWidth="1.15"
       />
       <path d="M75 54L114 36" stroke="#67e8f9" strokeWidth="2.2" strokeLinecap="round" />
-      <path d="M75 54L38 37" stroke="#c084fc" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M75 54L38 37" stroke="#fbbf24" strokeWidth="2.2" strokeLinecap="round" />
       <path d="M75 54V18" stroke="#eef4ff" strokeWidth="2" strokeLinecap="round" />
       <circle cx="75" cy="54" r="3.2" fill="#eef4ff" />
     </svg>

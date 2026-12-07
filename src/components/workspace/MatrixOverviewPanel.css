@@ -29,7 +29,7 @@
 .dn-overview__stat {
   padding: 0.7rem 0.85rem;
   border-radius: var(--radius-md);
-  background: rgba(6, 11, 27, 0.72);
+  background: #101010;
   border: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;

@@ -585,6 +585,8 @@ export function projectScene3D(matrix, cameraInput, viewport = { width: 540, hei
     basisItems,
     vertexLabels,
     tickStep,
+    axisExtent,
+    projectPoint,
     isNormalized,
   }
 }

@@ -21,8 +21,8 @@
   height: var(--nav-height);
   display: flex;
   align-items: center;
-  background: rgba(4, 7, 18, 0.72);
-  backdrop-filter: blur(18px);
+  background: rgba(8, 8, 8, 0.85);
+  backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border-subtle);
 }

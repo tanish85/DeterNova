@@ -27,7 +27,7 @@
   padding: 0 0.72rem;
   border-radius: 9px;
   border: 1px solid var(--border-subtle);
-  background: rgba(12, 20, 44, 0.8);
+  background: #171717;
   color: var(--text-secondary);
   font-family: var(--font-sans);
   font-size: var(--text-xs);
@@ -51,13 +51,13 @@
 }
 
 .dn-preset-chip--reset {
-  border-color: rgba(168, 85, 247, 0.32);
-  color: var(--accent-violet-bright);
-  background: rgba(168, 85, 247, 0.1);
+  border-color: var(--accent-amber-border);
+  color: var(--accent-amber-bright);
+  background: var(--accent-amber-soft);
 }
 
 .dn-preset-chip--reset:hover:not(:disabled) {
   color: var(--text-primary);
-  border-color: var(--accent-violet-bright);
-  background: rgba(168, 85, 247, 0.22);
+  border-color: var(--accent-amber-bright);
+  background: rgba(245, 158, 11, 0.22);
 }

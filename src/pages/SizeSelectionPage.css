@@ -79,20 +79,20 @@
 .dn-size-card.is-selected {
   background: linear-gradient(
     155deg,
-    rgba(19, 34, 72, 0.92) 0%,
-    rgba(9, 15, 36, 0.94) 100%
+    #202020 0%,
+    #141414 100%
   );
   border-color: var(--accent-cyan-bright);
   box-shadow:
     var(--shadow-panel),
-    0 0 32px -10px rgba(34, 211, 238, 0.45);
+    0 0 22px -10px rgba(34, 211, 238, 0.38);
 }
 
 .dn-size-card.is-selected[data-preset='custom'] {
-  border-color: var(--accent-violet-bright);
+  border-color: var(--accent-amber-bright);
   box-shadow:
     var(--shadow-panel),
-    0 0 32px -10px rgba(168, 85, 247, 0.45);
+    0 0 22px -10px rgba(245, 158, 11, 0.38);
 }
 
 .dn-size-card__top {
@@ -147,10 +147,10 @@
   border-radius: var(--radius-md);
   background: radial-gradient(
     circle at 50% 50%,
-    rgba(16, 30, 66, 0.85),
-    rgba(5, 9, 24, 0.96)
+    #1a1a1a,
+    #0c0c0c
   );
-  border: 1px solid rgba(148, 163, 184, 0.14);
+  border: 1px solid var(--border-subtle);
   display: grid;
   place-items: center;
   padding: 0.75rem;
@@ -184,7 +184,7 @@
   gap: 0.75rem;
   padding: 0.85rem;
   border-radius: var(--radius-md);
-  background: rgba(6, 11, 27, 0.78);
+  background: #101010;
   border: 1px solid var(--border-subtle);
 }
 
@@ -209,7 +209,7 @@
   gap: 0.35rem;
   padding: 0.25rem;
   border-radius: 9px;
-  background: rgba(15, 24, 54, 0.85);
+  background: #171717;
   border: 1px solid var(--border-subtle);
 }
 
@@ -218,7 +218,7 @@
   height: 32px;
   border-radius: 7px;
   border: 1px solid var(--border-subtle);
-  background: rgba(25, 40, 82, 0.65);
+  background: #202020;
   color: var(--text-primary);
   font-family: var(--font-mono);
   font-size: 1rem;
@@ -229,8 +229,8 @@
 }
 
 .dn-dim-stepper__btn:hover:not(:disabled) {
-  border-color: var(--accent-violet-bright);
-  background: rgba(168, 85, 247, 0.2);
+  border-color: var(--accent-amber-bright);
+  background: rgba(245, 158, 11, 0.18);
 }
 
 .dn-dim-stepper__btn:disabled {
@@ -261,8 +261,8 @@
   width: 12px;
   height: 12px;
   border-radius: 3px;
-  background: rgba(168, 85, 247, 0.22);
-  border: 1px solid rgba(192, 132, 252, 0.38);
+  background: rgba(245, 158, 11, 0.2);
+  border: 1px solid rgba(251, 191, 36, 0.42);
 }
 
 .dn-mini-lattice__cell.is-diag {

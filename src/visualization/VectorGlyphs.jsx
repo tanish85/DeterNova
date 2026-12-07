@@ -11,12 +11,12 @@ export function DeterNovaMark({ size = 32 }) {
       <defs>
         <linearGradient id="dn-mark-grad" x1="4" y1="36" x2="36" y2="4" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#22d3ee" />
-          <stop offset="55%" stopColor="#60a5fa" />
-          <stop offset="100%" stopColor="#a855f7" />
+          <stop offset="55%" stopColor="#67e8f9" />
+          <stop offset="100%" stopColor="#f59e0b" />
         </linearGradient>
         <linearGradient id="dn-mark-fill" x1="8" y1="30" x2="32" y2="10" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.28" />
-          <stop offset="100%" stopColor="#a855f7" stopOpacity="0.22" />
+          <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.24" />
+          <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.2" />
         </linearGradient>
       </defs>
 
@@ -26,7 +26,7 @@ export function DeterNovaMark({ size = 32 }) {
         width="36"
         height="36"
         rx="10"
-        fill="#081028"
+        fill="#141414"
         stroke="url(#dn-mark-grad)"
         strokeOpacity="0.55"
         strokeWidth="1.25"
@@ -48,7 +48,7 @@ export function DeterNovaMark({ size = 32 }) {
       />
       <path
         d="M11 29L22 25M22 25L18.5 22.5M22 25L19.5 28.5"
-        stroke="#c084fc"
+        stroke="#fbbf24"
         strokeWidth="1.6"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -70,25 +70,25 @@ export function HeroVectorArtwork() {
     >
       <defs>
         <radialGradient id="hero-ambient" cx="52%" cy="48%" r="55%">
-          <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.22" />
-          <stop offset="52%" stopColor="#a855f7" stopOpacity="0.14" />
-          <stop offset="100%" stopColor="#050814" stopOpacity="0" />
+          <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.14" />
+          <stop offset="52%" stopColor="#f59e0b" stopOpacity="0.09" />
+          <stop offset="100%" stopColor="#080808" stopOpacity="0" />
         </radialGradient>
 
         <linearGradient id="hero-cyan-violet" x1="160" y1="310" x2="420" y2="110" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#22d3ee" />
-          <stop offset="50%" stopColor="#60a5fa" />
-          <stop offset="100%" stopColor="#a855f7" />
+          <stop offset="55%" stopColor="#67e8f9" />
+          <stop offset="100%" stopColor="#f59e0b" />
         </linearGradient>
 
         <linearGradient id="hero-area-fill" x1="210" y1="290" x2="395" y2="125" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.28" />
-          <stop offset="100%" stopColor="#a855f7" stopOpacity="0.22" />
+          <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.24" />
+          <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.18" />
         </linearGradient>
 
         <linearGradient id="hero-eigen-line" x1="90" y1="355" x2="470" y2="85" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#a855f7" stopOpacity="0.08" />
-          <stop offset="50%" stopColor="#c084fc" stopOpacity="0.88" />
+          <stop offset="0%" stopColor="#f59e0b" stopOpacity="0.08" />
+          <stop offset="50%" stopColor="#fbbf24" stopOpacity="0.88" />
           <stop offset="100%" stopColor="#22d3ee" stopOpacity="0.12" />
         </linearGradient>
 
@@ -113,7 +113,7 @@ export function HeroVectorArtwork() {
         </marker>
 
         <marker id="arrow-violet" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-          <path d="M1 1.5L10.5 6L1 10.5L3.3 6L1 1.5Z" fill="#c084fc" />
+          <path d="M1 1.5L10.5 6L1 10.5L3.3 6L1 1.5Z" fill="#fbbf24" />
         </marker>
 
         <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
@@ -181,7 +181,7 @@ export function HeroVectorArtwork() {
         rx="88"
         ry="37"
         transform="rotate(-24 215 290)"
-        stroke="#a855f7"
+        stroke="#f59e0b"
         strokeOpacity="0.32"
         strokeWidth="1.15"
       />
@@ -253,14 +253,14 @@ export function HeroVectorArtwork() {
         />
       </g>
 
-      {/* Transformed Basis Vector T(e2) — Electric Violet */}
+      {/* Transformed Basis Vector T(e2) — Amber */}
       <g filter="url(#glow-violet)">
         <line
           x1="215"
           y1="290"
           x2="273"
           y2="183"
-          stroke="#c084fc"
+          stroke="#fbbf24"
           strokeWidth="2.8"
           strokeLinecap="round"
           markerEnd="url(#arrow-violet)"
@@ -289,18 +289,18 @@ export function HeroVectorArtwork() {
       {/* Crisp Scientific Callouts */}
       <g fontFamily="JetBrains Mono, monospace" fontSize="11.5">
         <g transform="translate(362, 246)">
-          <rect x="0" y="-13" width="54" height="20" rx="6" fill="#070e24" fillOpacity="0.9" stroke="#22d3ee" strokeOpacity="0.45" />
+          <rect x="0" y="-13" width="54" height="20" rx="6" fill="#171717" fillOpacity="0.94" stroke="#22d3ee" strokeOpacity="0.45" />
           <text x="27" y="1" textAnchor="middle" fill="#67e8f9">A ê₁</text>
         </g>
 
         <g transform="translate(216, 160)">
-          <rect x="0" y="-13" width="54" height="20" rx="6" fill="#070e24" fillOpacity="0.9" stroke="#a855f7" strokeOpacity="0.48" />
-          <text x="27" y="1" textAnchor="middle" fill="#d8b4fe">A ê₂</text>
+          <rect x="0" y="-13" width="54" height="20" rx="6" fill="#171717" fillOpacity="0.94" stroke="#f59e0b" strokeOpacity="0.5" />
+          <text x="27" y="1" textAnchor="middle" fill="#fbbf24">A ê₂</text>
         </g>
 
         <g transform="translate(415, 97)">
-          <rect x="0" y="-13" width="84" height="22" rx="6" fill="#070e24" fillOpacity="0.92" stroke="#67e8f9" strokeOpacity="0.5" />
-          <text x="42" y="2" textAnchor="middle" fill="#eef4ff">Av = λv</text>
+          <rect x="0" y="-13" width="84" height="22" rx="6" fill="#171717" fillOpacity="0.94" stroke="#67e8f9" strokeOpacity="0.5" />
+          <text x="42" y="2" textAnchor="middle" fill="#f5f5f5">Av = λv</text>
         </g>
 
         <g transform="translate(292, 200)">
@@ -340,7 +340,7 @@ export function ModuleIcon({ id, size = 22 }) {
       return (
         <svg {...shared}>
           <path d="M4 6H20M4 12H15M4 18H9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          <circle cx="19" cy="12" r="2" fill="#c084fc" />
+          <circle cx="19" cy="12" r="2" fill="#fbbf24" />
           <circle cx="13" cy="18" r="2" fill="#67e8f9" />
         </svg>
       )
@@ -349,7 +349,7 @@ export function ModuleIcon({ id, size = 22 }) {
         <svg {...shared}>
           <line x1="4" y1="20" x2="20" y2="4" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.4" strokeDasharray="2.5 2.5" />
           <path d="M4 20L15 9M15 9H10.5M15 9V13.5" stroke="#67e8f9" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M15 9L19 5" stroke="#c084fc" strokeWidth="1.85" strokeLinecap="round" />
+          <path d="M15 9L19 5" stroke="#fbbf24" strokeWidth="1.85" strokeLinecap="round" />
         </svg>
       )
     case 'diagonalization':
@@ -357,16 +357,16 @@ export function ModuleIcon({ id, size = 22 }) {
         <svg {...shared}>
           <rect x="3.5" y="4.5" width="17" height="15" rx="3" stroke="currentColor" strokeOpacity="0.5" strokeWidth="1.5" />
           <circle cx="8" cy="8.5" r="1.5" fill="#67e8f9" />
-          <circle cx="12" cy="12" r="1.5" fill="#eef4ff" />
-          <circle cx="16" cy="15.5" r="1.5" fill="#c084fc" />
+          <circle cx="12" cy="12" r="1.5" fill="#f5f5f5" />
+          <circle cx="16" cy="15.5" r="1.5" fill="#fbbf24" />
         </svg>
       )
     case 'quadraticForms':
       return (
         <svg {...shared}>
           <ellipse cx="12" cy="12" rx="8.5" ry="4.5" transform="rotate(-25 12 12)" stroke="#67e8f9" strokeWidth="1.65" />
-          <ellipse cx="12" cy="12" rx="4.5" ry="2.4" transform="rotate(-25 12 12)" stroke="#c084fc" strokeWidth="1.4" />
-          <circle cx="12" cy="12" r="1.4" fill="#eef4ff" />
+          <ellipse cx="12" cy="12" rx="4.5" ry="2.4" transform="rotate(-25 12 12)" stroke="#fbbf24" strokeWidth="1.4" />
+          <circle cx="12" cy="12" r="1.4" fill="#f5f5f5" />
         </svg>
       )
     case 'toolkit':
@@ -375,8 +375,8 @@ export function ModuleIcon({ id, size = 22 }) {
         <svg {...shared}>
           <path d="M7 4H5V20H7M17 4H19V20H17" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
           <circle cx="9.5" cy="9.5" r="1.35" fill="#67e8f9" />
-          <circle cx="14.5" cy="9.5" r="1.35" fill="#c084fc" />
-          <circle cx="9.5" cy="14.5" r="1.35" fill="#c084fc" />
+          <circle cx="14.5" cy="9.5" r="1.35" fill="#fbbf24" />
+          <circle cx="9.5" cy="14.5" r="1.35" fill="#fbbf24" />
           <circle cx="14.5" cy="14.5" r="1.35" fill="#67e8f9" />
         </svg>
       )

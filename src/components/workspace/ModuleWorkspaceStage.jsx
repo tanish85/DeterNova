@@ -1,4 +1,5 @@
 import { DeterminantsModule } from '../../modules/determinants/DeterminantsModule.jsx'
+import { MatrixRankModule } from '../../modules/rank/MatrixRankModule.jsx'
 import { ModuleIcon } from '../../visualization/VectorGlyphs.jsx'
 import { GlowingButton } from '../common/GlowingButton.jsx'
 import './ModuleWorkspaceStage.css'
@@ -52,6 +53,8 @@ export function ModuleWorkspaceStage({
 
       {activeModuleDef.id === 'determinants' ? (
         <DeterminantsModule />
+      ) : activeModuleDef.id === 'rank' ? (
+        <MatrixRankModule />
       ) : (
         <>
           {/* Case 1: Invalid draft cells block computation */}
