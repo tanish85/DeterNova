@@ -59,7 +59,8 @@ export const MODULE_DEFINITIONS = [
     shortTitle: 'Matrix Toolkit',
     requiresSquare: false,
     visualSummary: 'Comparative transformation preview for compatible 2×2 / 3×3 ops.',
-    mathSummary: 'Transpose, products, linear systems Ax = b, inverses, and powers.',
+    mathSummary:
+      'Transpose, addition/subtraction, multiplication, scalar scaling, inverse, trace, det, minors/cofactors, and adjugate.',
     formula: 'Ops(A)',
   },
 ]

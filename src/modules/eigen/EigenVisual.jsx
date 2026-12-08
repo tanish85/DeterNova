@@ -361,7 +361,7 @@ function Eigen3DScene({ matrix, decomposition }) {
   const { scene3D } = geom
 
   const handlePointerDown = (event) => {
-    event.currentTarget.setPointerCapture(event.pointerId)
+    event.currentTarget.setPointerCapture?.(event.pointerId)
     dragRef.current = { active: true, x: event.clientX, y: event.clientY }
   }
 

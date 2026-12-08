@@ -320,7 +320,7 @@ function Quadratic3DScene({ qfResult }) {
             viewBox={`0 0 ${SVG_3D_VIEWPORT.width} ${SVG_3D_VIEWPORT.height}`}
             className="dn-qf-visual__svg dn-qf-visual__svg--3d"
             onPointerDown={(e) => {
-              e.currentTarget.setPointerCapture(e.pointerId)
+              e.currentTarget.setPointerCapture?.(e.pointerId)
               dragRef.current = { active: true, x: e.clientX, y: e.clientY }
             }}
             onPointerMove={(e) => {

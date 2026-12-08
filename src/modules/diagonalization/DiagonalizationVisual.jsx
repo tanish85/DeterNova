@@ -378,7 +378,7 @@ function Diag3DScene({ matrix, diagResult }) {
             viewBox={`0 0 ${SVG_3D_VIEWPORT.width} ${SVG_3D_VIEWPORT.height}`}
             className="dn-diag-visual__svg dn-diag-visual__svg--3d"
             onPointerDown={(e) => {
-              e.currentTarget.setPointerCapture(e.pointerId)
+              e.currentTarget.setPointerCapture?.(e.pointerId)
               dragRef.current = { active: true, x: e.clientX, y: e.clientY }
             }}
             onPointerMove={(e) => {

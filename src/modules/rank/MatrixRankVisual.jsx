@@ -282,7 +282,7 @@ function Rank3DScene({ matrix, rankResult }) {
   const { scene3D } = geom
 
   const handlePointerDown = (event) => {
-    event.currentTarget.setPointerCapture(event.pointerId)
+    event.currentTarget.setPointerCapture?.(event.pointerId)
     dragRef.current = { active: true, x: event.clientX, y: event.clientY }
   }
 

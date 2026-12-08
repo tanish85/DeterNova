@@ -120,7 +120,19 @@ export function EigenModule() {
     )
   }
 
-  // 4. Route between Visualization Mode and Mathematical Mode
+  // 4. Numerical failure guard before rendering math or visualization
+  if (decomposition.status !== 'ok') {
+    return (
+      <div className="dn-eigen-note dn-eigen-note--failure" role="alert">
+        <strong>Numerical Failure:</strong>{' '}
+        {decomposition.reliabilityNotes?.[0] ||
+          decomposition.reason ||
+          'Eigenvalue solver halted cleanly due to IEEE-754 range limits.'}
+      </div>
+    )
+  }
+
+  // 5. Route between Visualization Mode and Mathematical Mode
   if (state.mode === 'visualize') {
     return (
       <EigenVisual

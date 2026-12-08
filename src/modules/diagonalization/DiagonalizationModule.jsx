@@ -98,6 +98,17 @@ export function DiagonalizationModule() {
     )
   }
 
+  if (diagResult.status !== 'ok') {
+    return (
+      <div className="dn-diag-note dn-diag-note--failure" role="alert">
+        <strong>Numerical Failure:</strong>{' '}
+        {diagResult.reason ||
+          diagResult.reliabilityNotes?.[0] ||
+          'Diagonalization halted due to IEEE-754 floating-point range limits.'}
+      </div>
+    )
+  }
+
   if (state.mode === 'visualize') {
     return (
       <DiagonalizationVisual

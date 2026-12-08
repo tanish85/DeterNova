@@ -9,6 +9,8 @@ import {
   resizeMatrix,
 } from '../math/matrixUtils.js'
 import {
+  MAX_DIMENSION,
+  MIN_DIMENSION,
   createPlaceholderMatrix,
   getDimensionCapabilities,
 } from './studioConfig.js'
@@ -244,6 +246,56 @@ export function studioReducer(state, action) {
         draftMatrix: matrixToDraft(reset),
         cellErrors: createEmptyErrorGrid(rows, cols),
         hasUserEdited: false,
+      }
+    }
+
+    case 'SET_MATRIX': {
+      const nextRaw = action.matrix
+      if (!Array.isArray(nextRaw)) {
+        return state
+      }
+
+      const rows = nextRaw.length
+      if (rows < MIN_DIMENSION || rows > MAX_DIMENSION) {
+        return state
+      }
+
+      if (!Array.isArray(nextRaw[0])) {
+        return state
+      }
+
+      const cols = nextRaw[0].length
+      if (cols < MIN_DIMENSION || cols > MAX_DIMENSION) {
+        return state
+      }
+
+      for (let r = 0; r < rows; r += 1) {
+        const row = nextRaw[r]
+        if (!Array.isArray(row) || row.length !== cols) {
+          return state
+        }
+        for (let c = 0; c < cols; c += 1) {
+          const val = row[c]
+          if (typeof val !== 'number' || !Number.isFinite(val)) {
+            return state
+          }
+        }
+      }
+
+      const nextMatrix = nextRaw.map((row) =>
+        row.map((val) => (Object.is(val, -0) || val === 0 ? 0 : val))
+      )
+      const capabilities = getDimensionCapabilities({ rows, cols })
+
+      return {
+        ...state,
+        dimensions: { rows, cols },
+        sizePreset: resolveSizePreset(rows, cols),
+        matrix: nextMatrix,
+        draftMatrix: matrixToDraft(nextMatrix),
+        cellErrors: createEmptyErrorGrid(rows, cols),
+        hasUserEdited: true,
+        mode: capabilities.canVisualize ? state.mode : 'math',
       }
     }
 

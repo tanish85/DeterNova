@@ -99,6 +99,17 @@ export function QuadraticFormsModule() {
     )
   }
 
+  if (qfResult.status !== 'ok') {
+    return (
+      <div className="dn-qf-note dn-qf-note--failure" role="alert">
+        <strong>Numerical Failure:</strong>{' '}
+        {qfResult.reason ||
+          qfResult.reliabilityNotes?.[0] ||
+          'Quadratic form evaluation halted due to IEEE-754 floating-point range limits.'}
+      </div>
+    )
+  }
+
   if (state.mode === 'visualize') {
     return (
       <QuadraticFormsVisual

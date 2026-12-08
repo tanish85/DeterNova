@@ -49,6 +49,7 @@ export function StudioProvider({ children }) {
       applyMatrixPreset: (presetId) =>
         dispatch({ type: 'APPLY_MATRIX_PRESET', presetId }),
       resetMatrix: () => dispatch({ type: 'RESET_MATRIX' }),
+      setMatrix: (matrix) => dispatch({ type: 'SET_MATRIX', matrix }),
       setActiveModule: (moduleId) => dispatch({ type: 'SET_MODULE', moduleId }),
       setMode: (mode) => dispatch({ type: 'SET_MODE', mode }),
     }),
