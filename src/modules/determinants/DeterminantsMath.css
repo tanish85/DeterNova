@@ -14,7 +14,7 @@
       rgba(34, 211, 238, 0.08),
       transparent 70%
     ),
-    #101010;
+    var(--surface-1);
   border: 1px solid var(--border-medium);
   display: flex;
   flex-direction: column;
@@ -82,7 +82,7 @@
   font-size: 0.72rem;
   font-weight: 500;
   border: 1px solid var(--border-subtle);
-  background: #171717;
+  background: var(--surface-2);
   color: var(--text-secondary);
 }
 
@@ -100,8 +100,8 @@
 
 .dn-det-pill--negative {
   color: var(--status-negative);
-  border-color: rgba(251, 113, 133, 0.42);
-  background: rgba(251, 113, 133, 0.12);
+  border-color: rgba(255, 122, 107, 0.42);
+  background: rgba(255, 122, 107, 0.12);
 }
 
 .dn-det-pill--cyan {
@@ -125,7 +125,7 @@
 .dn-det-telemetry-cell {
   padding: 0.65rem 0.85rem;
   border-radius: var(--radius-md);
-  background: #171717;
+  background: var(--surface-2);
   border: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
@@ -150,7 +150,7 @@
 .dn-det-note {
   padding: 0.75rem 0.95rem;
   border-radius: var(--radius-md);
-  background: #171717;
+  background: var(--surface-2);
   border: 1px solid var(--border-subtle);
   font-size: var(--text-xs);
   color: var(--text-secondary);
@@ -164,9 +164,9 @@
 }
 
 .dn-det-note--negative {
-  background: rgba(251, 113, 133, 0.1);
-  border-color: rgba(251, 113, 133, 0.38);
-  color: #fecdd3;
+  background: rgba(255, 122, 107, 0.1);
+  border-color: rgba(255, 122, 107, 0.38);
+  color: #ffd5cf;
 }
 
 /* Method Selector Bar */
@@ -199,7 +199,7 @@
   padding: 0 0.85rem;
   border-radius: 9px;
   border: 1px solid var(--border-subtle);
-  background: #171717;
+  background: var(--surface-2);
   color: var(--text-secondary);
   font-family: var(--font-display);
   font-size: var(--text-xs);
@@ -235,7 +235,7 @@
   padding: 0 0.65rem;
   border-radius: 8px;
   border: 1px solid var(--border-subtle);
-  background: #171717;
+  background: var(--surface-2);
   color: var(--text-secondary);
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -257,7 +257,7 @@
 
 .dn-det-step {
   border-radius: var(--radius-md);
-  background: #101010;
+  background: var(--surface-1);
   border: 1px solid var(--border-subtle);
   overflow: hidden;
   transition: border-color var(--duration-fast) ease;
@@ -344,7 +344,7 @@
 .dn-det-step__formula {
   padding: 0.65rem 0.85rem;
   border-radius: var(--radius-sm);
-  background: #171717;
+  background: var(--surface-2);
   border: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
   font-size: var(--text-sm);
@@ -366,7 +366,7 @@
 .dn-det-guide {
   padding: 1.2rem;
   border-radius: var(--radius-lg);
-  background: #101010;
+  background: var(--surface-1);
   border: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
@@ -394,7 +394,7 @@
 .dn-det-guide__card {
   padding: 0.9rem;
   border-radius: var(--radius-md);
-  background: #171717;
+  background: var(--surface-2);
   border: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;

@@ -59,7 +59,7 @@
 
 /* Primary: Electric Cyan Instrument Action */
 .dn-btn--primary {
-  color: #080808;
+  color: var(--bg-void);
   background: linear-gradient(
     115deg,
     #67e8f9 0%,
@@ -111,7 +111,7 @@
 .dn-btn--secondary:hover:not(:disabled) {
   transform: translateY(-2px);
   border-color: var(--accent-cyan-bright);
-  background: #202020;
+  background: var(--surface-3);
   box-shadow:
     0 0 18px -8px rgba(34, 211, 238, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);

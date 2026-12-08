@@ -158,7 +158,7 @@
 
 .dn-rank-btn:hover:not(:disabled) {
   border-color: rgba(34, 211, 238, 0.5);
-  background: #202020;
+  background: var(--surface-3);
 }
 
 .dn-rank-btn--active {
@@ -206,7 +206,7 @@
 }
 
 .dn-rank-legend__swatch--coral {
-  background: #fb7185;
+  background: #ff7a6b;
 }
 
 .dn-rank-legend__swatch--soft-cyan {
@@ -265,7 +265,7 @@
   font-weight: 600;
   color: var(--text-primary);
   padding: 0.35rem 0.65rem;
-  background: #101010;
+  background: var(--surface-1);
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
 }
@@ -294,7 +294,7 @@
 }
 
 .dn-rank-final-box {
-  background: #141414;
+  background: var(--surface-1);
   border: 1px solid rgba(34, 197, 94, 0.34);
   border-radius: var(--radius-md);
   padding: 0.85rem;
@@ -422,9 +422,9 @@
 }
 
 .dn-rank-note--failure {
-  border-color: rgba(251, 113, 133, 0.48);
-  background: rgba(251, 113, 133, 0.12);
-  color: #fecdd3;
+  border-color: rgba(255, 122, 107, 0.48);
+  background: rgba(255, 122, 107, 0.12);
+  color: #ffd5cf;
 }
 
 /* Visualization Layout */
@@ -442,7 +442,7 @@
 }
 
 .dn-rank-visual__stage {
-  background: #0b0b0b;
+  background: var(--surface-0);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 0.85rem;
@@ -464,8 +464,8 @@
   width: 100%;
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: radial-gradient(circle at 50% 42%, #141414 0%, #090909 78%);
-  border: 1px solid #262626;
+  background: radial-gradient(circle at 50% 42%, var(--surface-1) 0%, var(--surface-0) 78%);
+  border: 1px solid var(--border-medium);
 }
 
 .dn-rank-visual__svg {

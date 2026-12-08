@@ -79,8 +79,8 @@
 .dn-size-card.is-selected {
   background: linear-gradient(
     155deg,
-    #202020 0%,
-    #141414 100%
+    var(--surface-3) 0%,
+    var(--surface-1) 100%
   );
   border-color: var(--accent-cyan-bright);
   box-shadow:
@@ -147,8 +147,8 @@
   border-radius: var(--radius-md);
   background: radial-gradient(
     circle at 50% 50%,
-    #1a1a1a,
-    #0c0c0c
+    var(--surface-3),
+    var(--surface-0)
   );
   border: 1px solid var(--border-subtle);
   display: grid;
@@ -184,7 +184,7 @@
   gap: 0.75rem;
   padding: 0.85rem;
   border-radius: var(--radius-md);
-  background: #101010;
+  background: var(--surface-1);
   border: 1px solid var(--border-subtle);
 }
 
@@ -209,7 +209,7 @@
   gap: 0.35rem;
   padding: 0.25rem;
   border-radius: 9px;
-  background: #171717;
+  background: var(--surface-2);
   border: 1px solid var(--border-subtle);
 }
 
@@ -218,7 +218,7 @@
   height: 32px;
   border-radius: 7px;
   border: 1px solid var(--border-subtle);
-  background: #202020;
+  background: var(--surface-3);
   color: var(--text-primary);
   font-family: var(--font-mono);
   font-size: 1rem;

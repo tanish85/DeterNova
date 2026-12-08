@@ -171,8 +171,8 @@
   border-radius: var(--radius-md);
   background: radial-gradient(
     circle at 50% 50%,
-    #141414 0%,
-    #080808 100%
+    var(--surface-1) 0%,
+    var(--bg-void) 100%
   );
   border: 1px solid var(--border-subtle);
   overflow: hidden;
@@ -266,7 +266,7 @@
   color: var(--text-secondary);
   padding: 0.25rem 0.6rem;
   border-radius: var(--radius-sm);
-  background: #101010;
+  background: var(--surface-1);
   border: 1px solid var(--border-subtle);
 }
 
@@ -308,7 +308,7 @@
   padding: 0.22rem 0.55rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
-  background: #101010;
+  background: var(--surface-1);
 }
 
 .dn-module-card h3 {
@@ -355,7 +355,7 @@
       rgba(34, 211, 238, 0.12),
       transparent 70%
     ),
-    #171717;
+    var(--surface-2);
 }
 
 .dn-launch-banner__copy {

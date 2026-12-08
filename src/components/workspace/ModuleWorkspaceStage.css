@@ -63,7 +63,7 @@
     radial-gradient(
       circle at 50% 45%,
       rgba(34, 211, 238, 0.06),
-      #101010 72%
+      var(--surface-1) 72%
     );
   border: 1px dashed rgba(34, 211, 238, 0.28);
   position: relative;
@@ -75,7 +75,7 @@
     radial-gradient(
       circle at 50% 45%,
       rgba(245, 158, 11, 0.07),
-      #101010 72%
+      var(--surface-1) 72%
     );
   border-color: rgba(245, 158, 11, 0.34);
 }
@@ -123,7 +123,7 @@
 .dn-math-standby-card {
   padding: 1.25rem;
   border-radius: var(--radius-md);
-  background: #101010;
+  background: var(--surface-1);
   border: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;

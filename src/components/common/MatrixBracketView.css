@@ -20,7 +20,7 @@
   display: inline-grid;
   gap: 0.4rem 0.7rem;
   padding: 0.65rem 0.95rem;
-  background: #101010;
+  background: var(--surface-1);
   border-radius: 6px;
 }
 
@@ -108,8 +108,8 @@
 
 .dn-matrix-cell--highlight-coral {
   color: var(--status-negative);
-  background: rgba(251, 113, 133, 0.14);
-  border-color: rgba(251, 113, 133, 0.52);
+  background: rgba(255, 122, 107, 0.14);
+  border-color: rgba(255, 122, 107, 0.52);
   font-weight: 600;
 }
 

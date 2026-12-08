@@ -436,7 +436,7 @@ export function projectScene3D(matrix, cameraInput, viewport = { width: 540, hei
     {
       id: 'y',
       label: 'Y',
-      color: '#a78bfa',
+      color: '#fb923c',
       neg: projectPoint([0, -axisExtent * 0.72, 0]),
       pos: projectPoint([0, axisExtent, 0]),
       labelPos: projectPoint([0, axisExtent + tickStep * 0.35, 0]),
@@ -514,7 +514,7 @@ export function projectScene3D(matrix, cameraInput, viewport = { width: 540, hei
     {
       id: 'e2',
       label: 'Aê₂',
-      color: '#c084fc',
+      color: '#fbbf24',
       raw: rawBasis[1],
       vec3: basisVectors[1],
       tip: pVerts[2],
@@ -539,7 +539,7 @@ export function projectScene3D(matrix, cameraInput, viewport = { width: 540, hei
 
   const candidateVertices = [
     { id: 'v1', label: 'Aê₁', pt: pVerts[1], color: '#67e8f9', active: !basisItems[0].isZero },
-    { id: 'v2', label: 'Aê₂', pt: pVerts[2], color: '#d8b4fe', active: !basisItems[1].isZero },
+    { id: 'v2', label: 'Aê₂', pt: pVerts[2], color: '#fde68a', active: !basisItems[1].isZero },
     { id: 'v3', label: 'Aê₃', pt: pVerts[3], color: '#6ee7b7', active: !basisItems[2].isZero },
     {
       id: 'v7',

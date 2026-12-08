@@ -15,8 +15,8 @@
   border-radius: var(--radius-lg);
   background: radial-gradient(
     circle at 50% 48%,
-    #161616 0%,
-    #0a0a0a 100%
+    var(--surface-2) 0%,
+    var(--surface-0) 100%
   );
   border: 1px solid var(--border-medium);
   padding: 0.95rem;
@@ -69,7 +69,7 @@
   padding: 0 0.62rem;
   border-radius: 7px;
   border: 1px solid var(--border-subtle);
-  background: #171717;
+  background: var(--surface-2);
   color: var(--text-secondary);
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -104,7 +104,7 @@
   gap: 0.25rem;
   padding: 2px;
   border-radius: 8px;
-  background: #101010;
+  background: var(--surface-1);
   border: 1px solid var(--border-subtle);
 }
 
@@ -113,7 +113,7 @@
   height: 24px;
   border-radius: 6px;
   border: 1px solid transparent;
-  background: #202020;
+  background: var(--surface-3);
   color: var(--text-primary);
   font-family: var(--font-mono);
   font-size: 0.88rem;
@@ -175,8 +175,8 @@
   border: 1px solid var(--border-subtle);
   background: radial-gradient(
     circle at 50% 50%,
-    #141414 0%,
-    #080808 100%
+    var(--surface-1) 0%,
+    var(--bg-void) 100%
   );
   cursor: grab;
   touch-action: none;
@@ -207,7 +207,7 @@
   font-family: var(--font-mono);
   font-size: 0.66rem;
   color: var(--text-muted);
-  background: rgba(4, 7, 18, 0.72);
+  background: rgba(6, 8, 10, 0.72);
   padding: 0.2rem 0.5rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
@@ -247,7 +247,7 @@
 .dn-det-visual__card {
   padding: 0.95rem 1.05rem;
   border-radius: var(--radius-md);
-  background: #101010;
+  background: var(--surface-1);
   border: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
@@ -313,7 +313,7 @@
   gap: 0.5rem;
   padding: 0.4rem 0.6rem;
   border-radius: 7px;
-  background: #171717;
+  background: var(--surface-2);
   border: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
   font-size: 0.75rem;

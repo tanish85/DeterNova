@@ -36,7 +36,7 @@
 .dn-toolkit-op-btn:hover {
   border-color: rgba(34, 211, 238, 0.48);
   color: var(--text-primary);
-  background: #202020;
+  background: var(--surface-3);
 }
 
 .dn-toolkit-op-btn.is-active {
@@ -122,7 +122,7 @@
 
 .dn-toolkit-btn:hover:not(:disabled) {
   border-color: rgba(34, 211, 238, 0.5);
-  background: #202020;
+  background: var(--surface-3);
 }
 
 .dn-toolkit-btn:disabled {
@@ -135,7 +135,7 @@
   display: flex;
   justify-content: center;
   padding: 0.5rem;
-  background: #101010;
+  background: var(--surface-1);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
 }
@@ -164,7 +164,7 @@
 
 .dn-toolkit-b-input.is-invalid {
   border-color: var(--status-negative);
-  background: rgba(251, 113, 133, 0.12);
+  background: rgba(255, 122, 107, 0.12);
 }
 
 .dn-toolkit-scalar-row {
@@ -197,7 +197,7 @@
   font-weight: 600;
   color: var(--accent-amber-bright);
   padding: 0.48rem 0.72rem;
-  background: #141414;
+  background: var(--surface-1);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   word-break: break-word;
@@ -258,9 +258,9 @@
 }
 
 .dn-toolkit-note--failure {
-  border-color: rgba(251, 113, 133, 0.48);
-  background: rgba(251, 113, 133, 0.12);
-  color: #fecdd3;
+  border-color: rgba(255, 122, 107, 0.48);
+  background: rgba(255, 122, 107, 0.12);
+  color: #ffd5cf;
 }
 
 /* Visual Preview */
@@ -271,7 +271,7 @@
 }
 
 .dn-toolkit-vis-card {
-  background: #0b0b0b;
+  background: var(--surface-0);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 0.85rem;
@@ -284,8 +284,8 @@
   display: block;
   width: 100%;
   height: auto;
-  background: radial-gradient(circle at 50% 42%, #141414 0%, #090909 78%);
-  border: 1px solid #262626;
+  background: radial-gradient(circle at 50% 42%, var(--surface-1) 0%, var(--surface-0) 78%);
+  border: 1px solid var(--border-medium);
   border-radius: var(--radius-md);
   user-select: none;
 }

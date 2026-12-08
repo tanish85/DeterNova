@@ -1,6 +1,6 @@
 /* ==========================================================================
    DeterNova Global Styles
-   Atmospheric backdrop, subtle coordinate grid texture, typography & motion
+   Instrument-grade backdrop, typography baseline, focus & motion
    ========================================================================== */
 
 *,
@@ -19,53 +19,61 @@ body {
   min-height: 100svh;
   font-family: var(--font-sans);
   font-size: var(--text-base);
+  font-weight: var(--weight-regular);
   line-height: 1.6;
+  letter-spacing: -0.003em;
   color: var(--text-primary);
   background-color: var(--bg-void);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
   overflow-x: hidden;
   position: relative;
 }
 
-/* Atmospheric radial gradients & subtle mathematical coordinate lattice */
+/* Ambient field: two soft light sources that drift very slowly (transform only) */
 body::before,
 body::after {
   content: '';
   position: fixed;
-  inset: 0;
   pointer-events: none;
   z-index: var(--z-backdrop);
 }
 
 body::before {
+  inset: -8%;
   background:
     radial-gradient(
-      900px 520px at 14% -4%,
-      rgba(34, 211, 238, 0.07),
-      transparent 65%
-    ),
-    radial-gradient(
-      760px 500px at 88% 12%,
-      rgba(245, 158, 11, 0.055),
+      820px 480px at 12% 0%,
+      rgba(34, 211, 238, 0.06),
       transparent 66%
     ),
-    linear-gradient(180deg, var(--bg-void) 0%, var(--bg-abyss) 52%, var(--bg-void) 100%);
+    radial-gradient(
+      700px 460px at 90% 8%,
+      rgba(245, 158, 11, 0.04),
+      transparent 68%
+    ),
+    linear-gradient(180deg, var(--bg-void) 0%, var(--bg-abyss) 55%, var(--bg-void) 100%);
+  animation: dn-ambient-drift 48s var(--ease-in-out) infinite alternate;
+  will-change: transform;
 }
 
+/* Precision lattice: 32px minor, 160px major */
 body::after {
+  inset: 0;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
-    linear-gradient(to right, rgba(34, 211, 238, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 211, 238, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(170, 195, 210, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(170, 195, 210, 0.028) 1px, transparent 1px),
+    linear-gradient(to right, rgba(34, 211, 238, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.032) 1px, transparent 1px);
   background-size:
-    40px 40px,
-    40px 40px,
-    200px 200px,
-    200px 200px;
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+    32px 32px,
+    32px 32px,
+    160px 160px,
+    160px 160px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000 30%, transparent 100%);
 }
 
 #root {
@@ -76,20 +84,28 @@ body::after {
   flex-direction: column;
 }
 
+/* Heading hierarchy */
 h1,
 h2,
 h3,
 h4 {
   margin: 0;
   font-family: var(--font-display);
+  font-weight: var(--weight-semibold);
   color: var(--text-primary);
-  letter-spacing: -0.025em;
-  line-height: 1.12;
+  letter-spacing: var(--track-tight);
+  line-height: 1.14;
+}
+
+h3,
+h4 {
+  letter-spacing: -0.018em;
 }
 
 p {
   margin: 0;
   color: var(--text-secondary);
+  line-height: 1.6;
 }
 
 a {
@@ -101,42 +117,71 @@ button {
   font-family: inherit;
 }
 
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Technical / numeric type */
 code,
+kbd,
+samp,
 .dn-mono {
   font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: 'zero' 1;
+}
+
+/* Variables & symbols in running math: use serif italic */
+.dn-math,
+var {
+  font-family: var(--font-math);
+  font-style: italic;
+  letter-spacing: 0.01em;
 }
 
 ::selection {
-  background: rgba(34, 211, 238, 0.25);
-  color: var(--text-primary);
+  background: rgba(34, 211, 238, 0.28);
+  color: #fff;
 }
 
 :focus-visible {
   outline: 2px solid var(--accent-cyan);
   outline-offset: 3px;
+  border-radius: var(--radius-sm);
 }
 
-/* Subtle Custom Scrollbars */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(140, 165, 180, 0.28) transparent;
+}
+
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-void);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.22);
+  background: rgba(140, 165, 180, 0.24);
   border-radius: var(--radius-pill);
+  border: 2px solid var(--bg-void);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(34, 211, 238, 0.42);
+  background: rgba(34, 211, 238, 0.45);
 }
 
-/* Shared Animations */
+/* Shared keyframes */
 @keyframes dn-fade-rise {
   from {
     opacity: 0;
@@ -174,6 +219,42 @@ code,
   }
 }
 
+@keyframes dn-ambient-drift {
+  from {
+    transform: translate3d(-1.2%, -0.8%, 0);
+  }
+  to {
+    transform: translate3d(1.2%, 0.8%, 0);
+  }
+}
+
+/* Cinematic module entry: fill-mode backwards so no lingering transform */
+@keyframes dn-stage-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dn-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes dn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .dn-animate-in {
   animation: dn-fade-rise var(--duration-slow) var(--ease-out-expo) both;
 }
@@ -183,11 +264,16 @@ code,
     scroll-behavior: auto;
   }
 
+  body::before {
+    animation: none;
+  }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
   }
 }

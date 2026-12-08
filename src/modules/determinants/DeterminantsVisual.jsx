@@ -204,14 +204,14 @@ function Visual2DScene({ matrix, detResult }) {
   const isCollapsed = detResult.isSingular === true
 
   const polyFill = isCollapsed
-    ? 'rgba(251, 113, 133, 0.14)'
+    ? 'rgba(255, 122, 107, 0.14)'
     : isNegative
-      ? 'rgba(168, 85, 247, 0.22)'
+      ? 'rgba(245, 158, 11, 0.2)'
       : 'rgba(34, 211, 238, 0.2)'
   const polyStroke = isCollapsed
-    ? '#fb7185'
+    ? '#ff7a6b'
     : isNegative
-      ? '#c084fc'
+      ? '#fbbf24'
       : '#22d3ee'
 
   return (
@@ -255,7 +255,7 @@ function Visual2DScene({ matrix, detResult }) {
               markerHeight="6.5"
               orient="auto-start-reverse"
             >
-              <path d="M1 1.5L9 5L1 8.5L3 5L1 1.5Z" fill="#c084fc" />
+              <path d="M1 1.5L9 5L1 8.5L3 5L1 1.5Z" fill="#fbbf24" />
             </marker>
           </defs>
 
@@ -313,7 +313,7 @@ function Visual2DScene({ matrix, detResult }) {
               y1={originSvg[1]}
               x2={p2Svg[0]}
               y2={p2Svg[1]}
-              stroke="#c084fc"
+              stroke="#fbbf24"
               strokeWidth="2.5"
               strokeLinecap="round"
               markerEnd="url(#det-2d-arrow-violet)"
@@ -343,7 +343,7 @@ function Visual2DScene({ matrix, detResult }) {
                     ? p2Svg[1] + 14
                     : p2Svg[1] - 6
                 }
-                fill="#d8b4fe"
+                fill="#fde68a"
               >
                 Aê₂
               </text>
@@ -376,7 +376,7 @@ function Visual2DScene({ matrix, detResult }) {
         <span className="dn-det-visual__legend-item">
           <span
             className="dn-det-visual__swatch"
-            style={{ background: '#c084fc' }}
+            style={{ background: '#fbbf24' }}
           />
           Column 2 (Aê₂)
         </span>

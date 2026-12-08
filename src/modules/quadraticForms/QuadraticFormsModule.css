@@ -31,7 +31,7 @@
 }
 
 .dn-qf-expr-box {
-  background: #141414;
+  background: var(--surface-1);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 0.68rem 0.88rem;
@@ -168,7 +168,7 @@
 
 .dn-qf-btn:hover:not(:disabled) {
   border-color: rgba(34, 211, 238, 0.5);
-  background: #202020;
+  background: var(--surface-3);
 }
 
 .dn-qf-btn--active {
@@ -233,7 +233,7 @@
   font-weight: 600;
   color: var(--text-primary);
   padding: 0.42rem 0.65rem;
-  background: #101010;
+  background: var(--surface-1);
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
   word-break: break-word;
@@ -268,9 +268,9 @@
 }
 
 .dn-qf-note--failure {
-  border-color: rgba(251, 113, 133, 0.48);
-  background: rgba(251, 113, 133, 0.12);
-  color: #fecdd3;
+  border-color: rgba(255, 122, 107, 0.48);
+  background: rgba(255, 122, 107, 0.12);
+  color: #ffd5cf;
 }
 
 .dn-qf-visual__grid {
@@ -287,7 +287,7 @@
 }
 
 .dn-qf-visual__stage {
-  background: #0b0b0b;
+  background: var(--surface-0);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 0.85rem;
@@ -309,8 +309,8 @@
   width: 100%;
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: radial-gradient(circle at 50% 42%, #141414 0%, #090909 78%);
-  border: 1px solid #262626;
+  background: radial-gradient(circle at 50% 42%, var(--surface-1) 0%, var(--surface-0) 78%);
+  border: 1px solid var(--border-medium);
 }
 
 .dn-qf-visual__svg {

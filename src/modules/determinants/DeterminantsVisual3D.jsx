@@ -10,22 +10,22 @@ import {
 const POSITIVE_FACE_PALETTE = [
   [34, 211, 238], // cyan
   [56, 189, 248], // sky blue
-  [59, 130, 246], // electric blue
-  [99, 102, 241], // indigo
-  [14, 165, 233], // deep cyan-blue
-  [139, 92, 246], // blue-violet
+  [14, 165, 233], // deep sky
+  [6, 182, 212], // teal-cyan
+  [103, 232, 249], // bright cyan
+  [45, 212, 191], // aqua
 ]
 
 const NEGATIVE_FACE_PALETTE = [
-  [168, 85, 247], // violet
-  [192, 132, 252], // bright violet
-  [139, 92, 246], // indigo-violet
-  [217, 70, 239], // magenta-violet
-  [129, 140, 248], // periwinkle
-  [244, 114, 182], // rose-violet
+  [245, 158, 11], // amber
+  [251, 191, 36], // bright amber
+  [249, 115, 22], // orange
+  [234, 88, 12], // deep orange
+  [253, 186, 116], // light orange
+  [252, 211, 77], // gold
 ]
 
-const COLLAPSED_FACE_RGB = [251, 113, 133]
+const COLLAPSED_FACE_RGB = [255, 122, 107]
 
 function getFaceStyle(face, isNegative, isCollapsed) {
   if (isCollapsed) {
@@ -163,9 +163,9 @@ export function DeterminantsVisual3D({ matrix, detResult }) {
   const isCollapsed = detResult.isSingular === true
 
   const edgeStroke = isCollapsed
-    ? '#fb7185'
+    ? '#ff7a6b'
     : isNegative
-      ? '#c084fc'
+      ? '#fbbf24'
       : '#38bdf8'
 
   const activePresetId =
@@ -521,7 +521,7 @@ export function DeterminantsVisual3D({ matrix, detResult }) {
                   width="14"
                   height="16"
                   rx="4"
-                  fill="#040816"
+                  fill="#080b0d"
                   fillOpacity="0.82"
                 />
                 <text x="0" y="3" textAnchor="middle" fill="#cbd5e1">
@@ -537,7 +537,7 @@ export function DeterminantsVisual3D({ matrix, detResult }) {
                     width="30"
                     height="17"
                     rx="4"
-                    fill="#040816"
+                    fill="#080b0d"
                     fillOpacity="0.85"
                     stroke={lbl.color}
                     strokeOpacity="0.35"
@@ -589,7 +589,7 @@ export function DeterminantsVisual3D({ matrix, detResult }) {
         <span className="dn-det-visual__legend-item">
           <span
             className="dn-det-visual__swatch"
-            style={{ background: '#c084fc' }}
+            style={{ background: '#fbbf24' }}
           />
           Aê₂
         </span>

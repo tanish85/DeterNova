@@ -76,7 +76,7 @@ export function buildQuadratic2DGeometry(
     !isZero2 &&
     (classification === 'positive-definite' || classification === 'negative-definite')
   ) {
-    const color = classification === 'positive-definite' ? '#22d3ee' : '#fb7185'
+    const color = classification === 'positive-definite' ? '#22d3ee' : '#ff7a6b'
     const levelSign = classification === 'positive-definite' ? 1 : -1
 
     // Cap extreme eccentricity display ratio gently while noting semi-axes accurately
@@ -152,7 +152,7 @@ export function buildQuadratic2DGeometry(
           curves.push({
             id: `hyp-neg-${m}-${sgn}`,
             closed: false,
-            color: '#fb7185',
+            color: '#ff7a6b',
             levelValue: -cVal,
             levelLabel: sgn === 1 ? `Q = −${formatMathNumber(cVal, 3)}` : '',
             ptsWorld,
@@ -178,7 +178,7 @@ export function buildQuadratic2DGeometry(
     const nonzeroFirst = !isZero1
     const lamNZ = nonzeroFirst ? abs1 : abs2
     const isPos = classification === 'positive-semidefinite'
-    const color = isPos ? '#22d3ee' : '#fb7185'
+    const color = isPos ? '#22d3ee' : '#ff7a6b'
 
     for (const m of [0.35, 1.0]) {
       const cVal = m * cUnit
@@ -393,7 +393,7 @@ export function buildQuadratic3DGeometry(
     const c = clampSemiAxis(absEigs[2])
     const uSteps = 18
     const vSteps = 10
-    const color = posIdx.length === 3 ? '#22d3ee' : '#fb7185'
+    const color = posIdx.length === 3 ? '#22d3ee' : '#ff7a6b'
 
     faces = buildQuadMeshFaces(
       uSteps,
@@ -418,7 +418,7 @@ export function buildQuadratic3DGeometry(
 
     const samePair = posIdx.length === 2 ? posIdx : negIdx
     const diffSingle = posIdx.length === 2 ? negIdx[0] : posIdx[0]
-    const color = posIdx.length === 2 ? '#22d3ee' : '#fb7185'
+    const color = posIdx.length === 2 ? '#22d3ee' : '#ff7a6b'
 
     const a = clampSemiAxis(absEigs[samePair[0]])
     const b = clampSemiAxis(absEigs[samePair[1]])
@@ -450,7 +450,7 @@ export function buildQuadratic3DGeometry(
 
     const single = posIdx.length === 1 ? posIdx[0] : negIdx[0]
     const pair = posIdx.length === 1 ? negIdx : posIdx
-    const color = posIdx.length === 1 ? '#22d3ee' : '#fb7185'
+    const color = posIdx.length === 1 ? '#22d3ee' : '#ff7a6b'
 
     const a = clampSemiAxis(absEigs[single]) * 0.72
     const b = clampSemiAxis(absEigs[pair[0]]) * 0.9
@@ -502,7 +502,7 @@ export function buildQuadratic3DGeometry(
       surfaceLabel = `${signs[nz[0]] > 0 ? 'Positive' : 'Negative'} Semidefinite Elliptic Cylinder (Degenerate, Unbounded)`
       const a = clampSemiAxis(absEigs[nz[0]])
       const b = clampSemiAxis(absEigs[nz[1]])
-      const color = signs[nz[0]] > 0 ? '#22d3ee' : '#fb7185'
+      const color = signs[nz[0]] > 0 ? '#22d3ee' : '#ff7a6b'
       faces = buildQuadMeshFaces(
         18,
         6,
@@ -562,7 +562,7 @@ export function buildQuadratic3DGeometry(
     const nzAxis = [0, 1, 2].find((idx) => signs[idx] !== 0) ?? 0
     const zAxes = [0, 1, 2].filter((idx) => idx !== nzAxis)
     const offset = clampSemiAxis(absEigs[nzAxis]) * 0.75
-    const color = signs[nzAxis] > 0 ? '#22d3ee' : '#fb7185'
+    const color = signs[nzAxis] > 0 ? '#22d3ee' : '#ff7a6b'
 
     const planeA = buildQuadMeshFaces(
       2,

@@ -188,7 +188,7 @@ function Rank2DScene({ matrix, rankResult }) {
               cx={geom.origin.sx}
               cy={geom.origin.sy}
               r={geom.showOriginCollapse ? 7.5 : 4.2}
-              fill={geom.showOriginCollapse ? '#fb7185' : '#f5f5f5'}
+              fill={geom.showOriginCollapse ? '#ff7a6b' : '#f5f5f5'}
               stroke="#080808"
               strokeWidth="1.6"
             />
@@ -623,7 +623,7 @@ function Rank3DScene({ matrix, rankResult }) {
               cx={scene3D.origin.sx}
               cy={scene3D.origin.sy}
               r={geom.showOriginCollapse ? 7.5 : 4.2}
-              fill={geom.showOriginCollapse ? '#fb7185' : '#f5f5f5'}
+              fill={geom.showOriginCollapse ? '#ff7a6b' : '#f5f5f5'}
               stroke="#080808"
               strokeWidth="1.6"
             />

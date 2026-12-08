@@ -71,13 +71,13 @@
   gap: 0.6rem;
   padding: 0.7rem 0.95rem;
   border-radius: var(--radius-md);
-  background: rgba(251, 113, 133, 0.1);
-  border: 1px solid rgba(251, 113, 133, 0.4);
+  background: rgba(255, 122, 107, 0.1);
+  border: 1px solid rgba(255, 122, 107, 0.4);
   font-size: var(--text-xs);
-  color: #fecdd3;
+  color: #ffd5cf;
 }
 
 .dn-validation-banner__details {
   font-family: var(--font-mono);
-  color: #fda4af;
+  color: #ffb4a9;
 }
